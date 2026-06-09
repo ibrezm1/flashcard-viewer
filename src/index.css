@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Shared transitions */
+  --transition-speed: 0.3s;
+  --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-all: all var(--transition-speed) var(--transition-timing);
+}
+
+/* ----------------------------------------------------
+   THEME STYLES (DARK/BLACK GLASSMORPHISM)
+   ---------------------------------------------------- */
+.theme-dark {
+  --bg-primary: #0b0f19;
+  --bg-gradient: radial-gradient(circle at top left, #111827 0%, #030712 100%);
+  --panel-bg: rgba(17, 24, 39, 0.65);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-border-hover: rgba(139, 92, 246, 0.3);
+  
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --accent-primary: #8b5cf6;     /* Purple */
+  --accent-secondary: #3b82f6;   /* Blue */
+  --accent-glow: rgba(139, 92, 246, 0.15);
+  
+  --card-face-bg: rgba(22, 28, 45, 0.9);
+  --card-border: rgba(255, 255, 255, 0.1);
+  
+  --srs-again: #ef4444;
+  --srs-hard: #f97316;
+  --srs-good: #3b82f6;
+  --srs-easy: #10b981;
+  
+  --shadow-sm: rgba(0, 0, 0, 0.3);
+  --shadow-md: rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.15);
+  
+  --scrollbar-track: #0b0f19;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+}
+
+/* ----------------------------------------------------
+   THEME STYLES (LIGHT GLASSMORPHISM)
+   ---------------------------------------------------- */
+.theme-light {
+  --bg-primary: #f8fafc;
+  --bg-gradient: radial-gradient(circle at top left, #eff6ff 0%, #e0e7ff 100%);
+  --panel-bg: rgba(255, 255, 255, 0.7);
+  --panel-border: rgba(0, 0, 0, 0.06);
+  --panel-border-hover: rgba(99, 102, 241, 0.3);
+  
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --accent-primary: #6366f1;     /* Indigo */
+  --accent-secondary: #0ea5e9;   /* Sky Blue */
+  --accent-glow: rgba(99, 102, 241, 0.12);
+  
+  --card-face-bg: rgba(255, 255, 255, 0.95);
+  --card-border: rgba(0, 0, 0, 0.08);
+  
+  --srs-again: #dc2626;
+  --srs-hard: #ea580c;
+  --srs-good: #2563eb;
+  --srs-easy: #059669;
+  
+  --shadow-sm: rgba(0, 0, 0, 0.05);
+  --shadow-md: rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 30px -10px rgba(99, 102, 241, 0.15);
+  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.1);
+  
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------------------------------------------
+   GLOBAL BASE
+   ---------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition-speed), color var(--transition-speed);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Glassmorphic Panel utility */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
+  border-radius: 16px;
+  transition: var(--transition-all);
+}
+
+.glass-panel:hover {
+  border-color: var(--panel-border-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Interactive elements */
+button, input, select {
+  font-family: inherit;
+}
+
+/* ----------------------------------------------------
+   ANIMATIONS
+   ---------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s var(--transition-timing) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s var(--transition-timing) forwards;
+}
+
+/* ----------------------------------------------------
+   3D CARD FLIP CONTAINER & INNER FACES
+   ---------------------------------------------------- */
+.card-perspective {
+  perspective: 1500px;
+  width: 100%;
+  max-width: 800px;
+  min-height: 520px;
+  margin: 0 auto;
+  position: relative;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  background: var(--card-face-bg);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: border var(--transition-speed), background-color var(--transition-speed);
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* ----------------------------------------------------
+   STUDY PROGRESS BAR
+   ---------------------------------------------------- */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  transition: width 0.3s ease;
+}
+
+/* ----------------------------------------------------
+   AWS ANKI CARD GENERAL OVERRIDES
+   ---------------------------------------------------- */
+/* We reset styling within the Shadow DOM to make sure it looks neat inside our wrapper */
+.card-content-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
